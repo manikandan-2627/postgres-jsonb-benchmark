@@ -1,0 +1,43 @@
+name: benchmark
+
+on:
+  workflow_dispatch:
+    inputs:
+      rows:
+        description: Number of rows
+        default: "10000000"
+        required: true
+
+jobs:
+  bench:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Free disk space
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
+          docker image prune -a -f
+          df -h /
+
+      - name: Run benchmark
+        env:
+          ROWS: ${{ inputs.rows }}
+          OUT: results/github-${{ inputs.rows }}
+        run: |
+          MEM_MB=$(awk '/MemTotal/ {print int($2/1024)}' /proc/meminfo)
+          export SHARED_BUFFERS="$((MEM_MB / 4))MB"
+          export EFFECTIVE_CACHE_SIZE="$((MEM_MB * 3 / 4))MB"
+          bash ./run.sh
+
+      - name: Disk after run
+        if: always()
+        run: df -h /
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results-${{ inputs.rows }}
+          path: results/github-${{ inputs.rows }}

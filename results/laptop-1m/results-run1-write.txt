@@ -1,0 +1,55 @@
+psql:/bench/03_write.sql:3: NOTICE:  table "new_batch" does not exist, skipping
+psql:/bench/03_write.sql:3: NOTICE:  table "write_results" does not exist, skipping
+DROP TABLE
+ setseed 
+---------
+ 
+(1 row)
+
+SELECT 100000
+CREATE TABLE
+CREATE FUNCTION
+ time_write 
+------------
+ 
+(1 row)
+
+ time_write 
+------------
+ 
+(1 row)
+
+ time_write 
+------------
+ 
+(1 row)
+
+ time_write 
+------------
+ 
+(1 row)
+
+        setup        | median_insert_100k_ms 
+---------------------+-----------------------
+ 1 raw jsonb         |                765.87
+ 2 expression index  |               1324.26
+ 3 generated columns |                793.09
+ 4 real columns      |                 923.3
+(4 rows)
+
+Timing is on.
+REFRESH MATERIALIZED VIEW
+Time: 7482.995 ms (00:07.483)
+REFRESH MATERIALIZED VIEW
+Time: 7514.483 ms (00:07.514)
+REFRESH MATERIALIZED VIEW
+Time: 1917.013 ms (00:01.917)
+Timing is off.
+         what         | count  
+----------------------+--------
+ tenant 1 rows in 90d |  12073
+ all rows in 90d      | 242916
+ total rows           | 997189
+ avg props bytes      |    373
+(4 rows)
+

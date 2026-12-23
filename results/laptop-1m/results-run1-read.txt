@@ -1,0 +1,75 @@
+CREATE FUNCTION
+TRUNCATE TABLE
+ bench 
+-------
+ 
+(1 row)
+
+ bench 
+-------
+ 
+(1 row)
+
+ bench 
+-------
+ 
+(1 row)
+
+ bench 
+-------
+ 
+(1 row)
+
+ bench 
+-------
+ 
+(1 row)
+
+ bench 
+-------
+ 
+(1 row)
+
+ bench 
+-------
+ 
+(1 row)
+
+ bench 
+-------
+ 
+(1 row)
+
+ bench 
+-------
+ 
+(1 row)
+
+ bench 
+-------
+ 
+(1 row)
+
+        setup        |      query      | runs | median_ms | min_ms | max_ms 
+---------------------+-----------------+------+-----------+--------+--------
+ 1 raw jsonb         | tenant 90d      |    7 |     17.56 |  16.28 |  25.54
+ 2 expression index  | tenant 90d      |    7 |      16.7 |  14.39 |  19.27
+ 3 generated columns | tenant 90d      |    7 |      3.16 |   2.92 |   4.62
+ 4 real columns      | tenant 90d      |    7 |      2.98 |   2.89 |   3.56
+ 5 daily rollup      | tenant 90d      |    7 |      0.31 |   0.23 |   0.41
+ 1 raw jsonb         | all tenants 90d |    5 |     322.6 | 295.57 | 436.22
+ 2 expression index  | all tenants 90d |    5 |    173.14 | 121.34 | 201.72
+ 3 generated columns | all tenants 90d |    5 |     59.36 |  58.96 |  59.74
+ 4 real columns      | all tenants 90d |    5 |     58.23 |  57.96 |  59.29
+ 5 daily rollup      | all tenants 90d |    5 |     39.23 |  35.46 |  47.08
+(10 rows)
+
+   relname    | total  |   bytes   
+--------------+--------+-----------
+ daily_rollup | 47 MB  |  48996352
+ events_cols  | 461 MB | 483131392
+ events_expr  | 520 MB | 545308672
+ events_gen   | 504 MB | 528654336
+ events_raw   | 463 MB | 485892096
+(5 rows)
+
