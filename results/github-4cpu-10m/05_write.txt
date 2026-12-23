@@ -1,0 +1,53 @@
+DROP TABLE
+ setseed 
+---------
+ 
+(1 row)
+
+SELECT 100000
+CREATE TABLE
+CREATE FUNCTION
+ time_write 
+------------
+ 
+(1 row)
+
+ time_write 
+------------
+ 
+(1 row)
+
+ time_write 
+------------
+ 
+(1 row)
+
+ time_write 
+------------
+ 
+(1 row)
+
+        setup        | median_insert_100k_ms 
+---------------------+-----------------------
+ 1 raw jsonb         |                 697.4
+ 2 expression index  |               1079.46
+ 3 generated columns |                893.47
+ 4 real columns      |                924.53
+(4 rows)
+
+Timing is on.
+REFRESH MATERIALIZED VIEW
+Time: 8933.617 ms (00:08.934)
+REFRESH MATERIALIZED VIEW
+Time: 7420.573 ms (00:07.421)
+REFRESH MATERIALIZED VIEW
+Time: 5105.447 ms (00:05.105)
+Timing is off.
+         what         |  count   
+----------------------+----------
+ tenant 1 rows in 90d |   123068
+ all rows in 90d      |  2463989
+ total rows           | 10000000
+ avg props bytes      |      373
+(4 rows)
+

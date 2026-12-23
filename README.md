@@ -42,4 +42,6 @@ Results go to `results/run/`. Local defaults: `shared_buffers` 4GB, `effective_c
 | `sql/04_create_statistics.sql` | Adds `CREATE STATISTICS` on raw JSONB and times it again |
 | `sql/05_write.sql` | Inserts 100k rows 5 times per setup, then times rollup refreshes |
 
-`results/laptop-1m/` holds the first run: 1M rows, Docker limited to 4 CPUs and 1.5 GB RAM.
+`results/github-4cpu-10m/` holds the run used in the post: 10M rows on the standard `ubuntu-24.04` runner (4 CPUs, 16 GB RAM), Actions run 51259659917.
+
+`results/laptop-1m/` holds the first trial run: 1M rows, Docker limited to 4 CPUs and 1.5 GB RAM.
